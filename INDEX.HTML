@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phytomed - Gerador de Receitas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>PHYTOMED - RECEITA ELETRONICA</h1>
+        </header>
+
+        <main class="app-main">
+            <section id="welcome-screen" class="app-screen active">
+                <div class="welcome-illustration">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=60" alt="Profissional de Saúde">
+                    <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=60" alt="Paciente">
+                </div>
+                <div class="logo-text">PHYTOMED</div>
+                <p class="intro-text">
+                    Bem-vindo à sua ferramenta inteligente de auxílio à prescrição fitoterápica. Para começar, clique no botão abaixo.
+                </p>
+                <button id="startButton" class="btn btn-primary">Iniciar Nova Prescrição</button>
+            </section>
+
+            <section id="form-screen" class="app-screen">
+                <div class="form-wizard">
+                    <div id="step-1" class="form-step active">
+                        <div class="step-header"><h2>Passo 1 de 4: Identificação do Profissional</h2></div>
+                        <div class="form-group"><label for="prof-name">Nome Completo</label><input type="text" id="prof-name"></div>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="prof-council-type">Conselho</label><select id="prof-council-type"><option value="CRM">CRM</option><option value="CRF">CRF</option></select></div>
+                            <div class="form-group"><label for="prof-state">Estado</label><select id="prof-state"></select></div>
+                            <div class="form-group"><label for="prof-reg-number">Nº de Registro</label><input type="text" id="prof-reg-number"></div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="prof-email">E-mail</label><input type="email" id="prof-email"></div>
+                            <div class="form-group"><label for="prof-phone">Telefone</label><input type="tel" id="prof-phone"></div>
+                        </div>
+                        <hr><p class="step-info">Endereço do Profissional/Clínica</p>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="prof-cep">CEP</label><input type="text" id="prof-cep"></div>
+                            <div class="form-group"><label for="prof-city">Cidade</label><input type="text" id="prof-city"></div>
+                        </div>
+                        <div class="form-group"><label for="prof-street">Logradouro (Rua, Av.)</label><input type="text" id="prof-street"></div>
+                        <div class="form-group-row">
+                             <div class="form-group"><label for="prof-number">Número</label><input type="text" id="prof-number"></div>
+                             <div class="form-group"><label for="prof-complement">Complemento</label><input type="text" id="prof-complement"></div>
+                             <div class="form-group"><label for="prof-neighborhood">Bairro</label><input type="text" id="prof-neighborhood"></div>
+                        </div>
+                    </div>
+
+                    <div id="step-2" class="form-step">
+                        <div class="step-header"><h2>Passo 2 de 4: Dados do Paciente</h2></div>
+                        <div class="form-group"><label for="patient-name">Nome Completo</label><input type="text" id="patient-name"></div>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="patient-dob">Data de Nascimento</label><input type="date" id="patient-dob"></div>
+                            <div class="form-group"><label for="patient-sex">Sexo</label>
+                                <select id="patient-sex">
+                                    <option value="Feminino">Feminino</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Não-binário">Não-binário</option>
+                                    <option value="Outro">Outro</option>
+                                    <option value="Prefiro não informar">Prefiro não informar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="patient-email">E-mail</label><input type="email" id="patient-email"></div>
+                            <div class="form-group"><label for="patient-cpf">CPF</label><input type="text" id="patient-cpf"></div>
+                        </div>
+                         <hr><p class="step-info">Endereço do Paciente</p>
+                        <div class="form-group-row">
+                            <div class="form-group"><label for="patient-cep">CEP</label><input type="text" id="patient-cep"></div>
+                            <div class="form-group"><label for="patient-city">Cidade</label><input type="text" id="patient-city"></div>
+                        </div>
+                        <div class="form-group"><label for="patient-street">Logradouro (Rua, Av.)</label><input type="text" id="patient-street"></div>
+                        <div class="form-group-row">
+                             <div class="form-group"><label for="patient-number">Número</label><input type="text" id="patient-number"></div>
+                             <div class="form-group"><label for="patient-complement">Complemento</label><input type="text" id="patient-complement"></div>
+                             <div class="form-group"><label for="patient-neighborhood">Bairro</label><input type="text" id="patient-neighborhood"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="step-3" class="form-step">
+                        <div class="step-header"><h2>Passo 3 de 4: Objetivo Terapêutico</h2></div>
+                        <div class="form-group"><label for="objective">Principal Sintoma ou Objetivo</label><input type="text" id="objective" placeholder="Ex: ansiedade, emagrecimento..."></div>
+                        <p class="step-info">O sistema irá sugerir os fitoterápicos indicados na próxima etapa.</p>
+                    </div>
+
+                    <div id="step-4" class="form-step">
+                        <div class="step-header">
+                            <h2>Passo 4 de 4: Seleção e Ajuste da Prescrição</h2>
+                            <p id="quiz-title" class="step-info"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="via-administracao">Via de Administração Principal</label>
+                            <select id="via-administracao">
+                                <option value="Uso Interno">Uso Interno</option>
+                                <option value="Uso Externo">Uso Externo</option>
+                            </select>
+                        </div>
+                        <hr>
+                        <div id="quiz-results-container"></div>
+                        <div id="error-message" class="error-text"></div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button id="prevButton" class="btn btn-secondary">← Anterior</button>
+                        <button id="nextButton" class="btn btn-primary">Próximo →</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>DESENVOLVIDO POR APAC 2025 - @APAULOAC95</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
